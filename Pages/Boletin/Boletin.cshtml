@@ -1,0 +1,640 @@
+﻿@page
+@model ProyectoWeb.Pages.Boletin.BoletinModel
+@{
+    ViewData["Title"] = "Boletín de Calificaciones";
+
+    var estudianteSeleccionado = Model.Estudiante;
+    var nombreCompleto = estudianteSeleccionado != null
+        ? $"{estudianteSeleccionado.Nombre} {estudianteSeleccionado.Apellido}"
+        : "Nombre del Estudiante";
+
+    var curso = "6to En Desarrollo y Administración de Aplicaciones Informáticas";
+    var numero = Model.EstudianteSeleccionadoId;
+    var situacionFinal = Model.SituacionFinal;
+    var condicionFinal = Model.CondicionFinal ?? "";
+    var esPromovido = situacionFinal == "Promovido";
+}
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 13px;
+    }
+
+    .document-container {
+        max-width: 100%;
+        width: 100%;
+        margin: 0 auto;
+        background: white;
+        padding: 25px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .selection-form {
+        margin-bottom: 25px;
+        padding: 20px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        background: #f8fafc;
+    }
+
+        .selection-form h4 {
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+    .form-group {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: #4a5568;
+        white-space: nowrap;
+        min-width: 180px;
+    }
+
+    .form-select {
+        border: 1px solid #d1d5db;
+        border-radius: 4px;
+        padding: 8px 12px;
+        font-size: 13px;
+        background: white;
+        min-width: 250px;
+        flex: 1;
+    }
+
+        .form-select:focus {
+            border-color: #3b82f6;
+            outline: none;
+            box-shadow: 0 0 0 1px #3b82f6;
+        }
+
+    .button-group {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 4px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 13px;
+        cursor: pointer;
+        text-align: center;
+    }
+
+    .btn-primary {
+        background: #3b82f6;
+        color: white;
+        border: none;
+    }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+    .btn-success {
+        background: #10b981;
+        color: white;
+        text-decoration: none;
+    }
+
+        .btn-success:hover {
+            background: #059669;
+            color: white;
+            text-decoration: none;
+        }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 25px;
+        padding: 20px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        background: #fafbfc;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .header-left {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex: 1;
+        min-width: 300px;
+        flex-wrap: wrap;
+    }
+
+    .logo img {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        border: 2px solid #e2e8f0;
+        object-fit: cover;
+    }
+
+    .info-block {
+        line-height: 1.6;
+        min-width: 200px;
+    }
+
+        .info-block span {
+            font-size: 12px;
+            font-weight: 500;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+    .data-underline {
+        font-weight: 600;
+        font-size: 14px;
+        color: #1f2937;
+        border-bottom: 1px solid #3b82f6;
+        padding: 2px 0;
+        margin: 3px 0 10px 0;
+        display: inline-block;
+    }
+
+    .situacion-final {
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        min-width: 220px;
+        background: white;
+        flex-shrink: 0;
+    }
+
+        .situacion-final table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .situacion-final th, .situacion-final td {
+            border: 1px solid #e2e8f0;
+            padding: 8px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .situacion-final .header-sf {
+            background: #f3f4f6;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .situacion-final .promovido-check {
+            background: #d1fae5;
+            color: #065f46;
+            font-weight: bold;
+        }
+
+    .main-content {
+        display: grid;
+        grid-template-columns: 1fr 280px;
+        gap: 20px;
+        align-items: start;
+    }
+
+    .calificaciones-wrapper {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .calificaciones-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        overflow: hidden;
+        background: white;
+    }
+
+        .calificaciones-table th {
+            border: 1px solid #d1d5db;
+            padding: 10px 6px;
+            text-align: center;
+            background: #f9fafb;
+            color: #374151;
+            font-weight: 600;
+            font-size: 10px;
+        }
+
+        .calificaciones-table td {
+            border: 1px solid #e5e7eb;
+            padding: 8px 6px;
+            text-align: center;
+            background: white;
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .calificaciones-table tr:hover td {
+            background: #f8fafc;
+        }
+
+    .asignatura-column {
+        text-align: left !important;
+        padding-left: 10px !important;
+        font-weight: 500;
+        color: #1f2937;
+        background: #f8fafc !important;
+        width: 35%;
+        min-width: 180px;
+    }
+
+    .rotated-header {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        height: 70px;
+        width: 30px;
+        font-size: 9px;
+        padding: 4px 2px;
+        font-weight: 600;
+    }
+
+    .periodo-header {
+        width: 35px;
+        background: #eff6ff !important;
+        color: #1d4ed8;
+    }
+
+    .final-column {
+        background: #ecfdf5 !important;
+        font-weight: 600;
+        color: #065f46;
+        width: 45px;
+    }
+
+        .final-column.rotated-header {
+            background: #d1fae5 !important;
+        }
+
+    .extraordinaria-column {
+        background: #fef3c7 !important;
+        color: #92400e;
+        font-weight: 500;
+        width: 40px;
+    }
+
+        .extraordinaria-column.rotated-header {
+            background: #fde68a !important;
+        }
+
+    .situacion-column {
+        background: #f0f9ff !important;
+        color: #1e40af;
+        font-weight: 600;
+        width: 40px;
+    }
+
+        .situacion-column.rotated-header {
+            background: #dbeafe !important;
+        }
+
+    .referencias {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        overflow: hidden;
+        background: white;
+    }
+
+        .referencias th, .referencias td {
+            border: 1px solid #e5e7eb;
+            padding: 8px 10px;
+            text-align: left;
+        }
+
+        .referencias th {
+            background: #f9fafb;
+            font-weight: 600;
+            text-align: center;
+            color: #374151;
+            font-size: 10px;
+        }
+
+        .referencias td:first-child {
+            font-weight: 600;
+            color: #3b82f6;
+            background: #f8fafc;
+            text-align: center;
+            width: 60px;
+        }
+
+        .referencias tr:hover {
+            background: #f8fafc;
+        }
+    /* Responsive */
+
+    @@media (max-width: 1200px) {
+        .main-content {
+            grid-template-columns: 1fr 250px;
+            gap: 15px;
+        }
+
+        .calificaciones-table th, .calificaciones-table td {
+            padding: 6px 4px;
+            font-size: 10px;
+        }
+
+        .rotated-header {
+            width: 28px;
+            font-size: 8px;
+        }
+    }
+
+    @@media (max-width: 1000px) {
+        .main-content {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .header-left {
+            width: 100%;
+        }
+
+        .situacion-final {
+            width: 100%;
+            max-width: 300px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .document-container {
+            padding: 15px;
+        }
+
+        .form-group {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .form-label {
+            min-width: auto;
+        }
+
+        .form-select {
+            min-width: auto;
+        }
+
+        .button-group {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .btn {
+            width: 100%;
+        }
+
+        .header-left {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .info-block {
+            min-width: auto;
+        }
+
+        .calificaciones-table {
+            font-size: 10px;
+        }
+
+            .calificaciones-table th, .calificaciones-table td {
+                padding: 4px 2px;
+            }
+
+        .asignatura-column {
+            min-width: 120px;
+        }
+
+        .rotated-header {
+            width: 25px;
+            height: 60px;
+            font-size: 7px;
+        }
+    }
+</style>
+
+<div class="document-container">
+    <form method="post" class="selection-form">
+        <h4>Boletín de Calificaciones</h4>
+
+        <!-- Selector de estudiante -->
+        <div class="form-group">
+            <label for="estudiante" class="form-label">Selecciona un estudiante:</label>
+            <select id="estudiante" name="EstudianteSeleccionadoId" class="form-select">
+                <option value="">--Seleccione un estudiante--</option>
+                @foreach (var estudiante in Model.Estudiantes)
+                {
+                    <option value="@estudiante.Id" @@(estudiante.Id= =Model.EstudianteSeleccionadoId ? "selected" : "" )>
+                        @estudiante.Nombre @estudiante.Apellido
+                    </option>
+                }
+            </select>
+        </div>
+
+        <!-- Selector de grado -->
+        <div class="form-group">
+            <label for="grado" class="form-label">Selecciona un grado:</label>
+            <select id="grado" name="GradoSeleccionado" class="form-select">
+                <option value="">--Seleccione un grado--</option>
+                @foreach (var g in Model.Estudiantes.Select(e => e.Grado).Distinct())
+                {
+                    <option value="@g">@g</option>
+                }
+            </select>
+        </div>
+
+        <div class="button-group">
+            <button type="submit" class="btn btn-primary">Ver Boletín</button>
+
+            @if (estudianteSeleccionado != null)
+            {
+                <a asp-page-handler="Pdf" asp-route-estudianteId="@estudianteSeleccionado.Id" class="btn btn-success" target="_blank">
+                    Descargar PDF
+                </a>
+            }
+
+            <!-- Botón para descargar todo el grado -->
+            <!-- Botón para descargar todo el grado -->
+            <a asp-page-handler="PdfGrado"
+               asp-route-grado=""
+               class="btn btn-warning"
+               id="btnPdfGrado"
+               style="pointer-events: none; opacity: 0.5;"
+               target="_blank">
+                Descargar Todo el Grado
+            </a>
+        </div>
+    </form>
+
+    @if (estudianteSeleccionado != null)
+    {
+        <div class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <img src="~/Images/R.jpg" alt="Logo Institucional">
+                </div>
+                <div class="info-block">
+                    <span>Curso:</span>
+                    <p class="data-underline">@curso</p>
+                    <span>Nombre(s) y apellido(s):</span>
+                    <p class="data-underline">@nombreCompleto</p>
+                </div>
+                <div class="info-block">
+                    <span>Número</span>
+                    <p class="data-underline">@numero</p>
+                </div>
+            </div>
+
+            <div class="situacion-final">
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="2" class="header-sf">Situación Final</th>
+                        </tr>
+                        <tr>
+                            <td class="header-sf">Promovido/a</td>
+                            <td class="header-sf">Repitente</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="data-sf @(esPromovido ? "promovido-check" : "")">@(esPromovido ? "✓" : "")</td>
+                            <td class="data-sf @(!esPromovido ? "promovido-check" : "")">@(!esPromovido ? "✓" : "")</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" class="header-sf">Condición Final</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" class="data-sf">@condicionFinal</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="calificaciones-wrapper">
+                <table class="calificaciones-table">
+                    <thead>
+                        <tr>
+                            <th rowspan="2" class="asignatura-column">Asignaturas Académicas</th>
+                            <th colspan="4">Calificación por Períodos</th>
+                            <th rowspan="2" class="rotated-header final-column">Calificación Final</th>
+                            <th rowspan="2" class="rotated-header extraordinaria-column">Calificación Extraordinaria</th>
+                            <th rowspan="2" class="rotated-header extraordinaria-column">Calificación Extraordinaria 2</th>
+                            <th rowspan="2" class="rotated-header situacion-column">Situación Final</th>
+                        </tr>
+                        <tr>
+                            <th class="rotated-header periodo-header">P1</th>
+                            <th class="rotated-header periodo-header">P2</th>
+                            <th class="rotated-header periodo-header">P3</th>
+                            <th class="rotated-header periodo-header">P4</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var asignatura in Model.Asignaturas)
+                        {
+                            <tr>
+                                <td class="asignatura-column">@asignatura.Nombre</td>
+                                <td>@Model.ObtenerNota(asignatura.Id, "1")</td>
+                                <td>@Model.ObtenerNota(asignatura.Id, "2")</td>
+                                <td>@Model.ObtenerNota(asignatura.Id, "3")</td>
+                                <td>@Model.ObtenerNota(asignatura.Id, "4")</td>
+                                <td class="final-column">@Model.ObtenerPromedio(asignatura.Id)</td>
+                                <td class="extraordinaria-column"></td>
+                                <td class="extraordinaria-column"></td>
+                                <td class="situacion-column"></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="referencias-wrapper">
+                <table class="referencias">
+                    <thead>
+                        <tr>
+                            <th>Sigla</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>P1</td><td>Primer Período</td></tr>
+                        <tr><td>P2</td><td>Segundo Período</td></tr>
+                        <tr><td>P3</td><td>Tercer Período</td></tr>
+                        <tr><td>P4</td><td>Cuarto Período</td></tr>
+                        <tr><td>A</td><td>Aprobado</td></tr>
+                        <tr><td>R</td><td>Reprobado</td></tr>
+                        <tr><td>C.E.</td><td>Calificación Especial</td></tr>
+                        <tr><td>% A.A.</td><td>% Asistencia Anual</td></tr>
+                        <tr><td>C.G.</td><td>Calificación General</td></tr>
+                        <tr><td>R.P.</td><td>Recuperación Pedagógica</td></tr>
+                        <tr><td>N.C.</td><td>No Completado</td></tr>
+                        <tr><td>C.F.</td><td>Calificación Final</td></tr>
+                        <tr><td>C.E.1</td><td>Cal. Extraordinaria 1</td></tr>
+                        <tr><td>C.E.2</td><td>Cal. Extraordinaria 2</td></tr>
+                        <tr><td>S.F.</td><td>Situación Final</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    const selectGrado = document.getElementById("grado");
+    const btnPdfGrado = document.getElementById("btnPdfGrado");
+
+    selectGrado.addEventListener("change", function() {
+        if (this.value) {
+            // Habilitar el botón
+            btnPdfGrado.style.pointerEvents = "auto";
+            btnPdfGrado.style.opacity = "1";
+
+            // Actualizar la URL correctamente
+            const currentPath = window.location.pathname;
+            btnPdfGrado.setAttribute(
+                "href",
+                `${currentPath}?handler=PdfGrado&grado=${encodeURIComponent(this.value)}`
+            );
+        } else {
+            // Deshabilitar el botón
+            btnPdfGrado.style.pointerEvents = "none";
+            btnPdfGrado.style.opacity = "0.5";
+            btnPdfGrado.setAttribute("href", "#");
+        }
+    });
+</script>

@@ -1,0 +1,89 @@
+﻿@page
+@model ProyectoWeb.Pages.Estudiantes.IndexModel
+@{
+	ViewData["Title"] = "Estudiantes";
+
+}
+
+<h1 >Estudiantes</h1>
+<a  class="btn btn-primary mb-3" asp-page="Crear">Crear Nuevo Estudiante</a>
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<th>
+				ID
+			</th>
+			<th>
+				Nombre
+			</th>
+			<th>
+				Apellido
+			</th>
+			<th>
+				Fecha de Nacimiento
+			</th>
+			<th>
+				Telefono
+			</th>
+			<th>
+				Genero
+			</th>
+			<th>
+				Fecha de Inscripcion
+			</th>
+			<th>
+				Grado
+			</th>
+			<th>
+				Acciones
+			</th>
+
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var estudiante in Model.Estudiantes)
+		{
+			<tr>
+				<td>
+					@estudiante.Id
+				</td>
+				<td>
+					@estudiante.Nombre
+				</td>
+				<td>
+					@estudiante.Apellido
+				</td>
+				<td>
+					@estudiante.FechaNacimiento.ToShortDateString()
+				</td>
+				<td>
+					@estudiante.Telefono
+				</td>
+				<td>
+					@estudiante.Genero
+				</td>
+				<td>
+					@estudiante.FechaInscripcion.ToShortDateString()
+				</td>
+				<td>
+					@estudiante.Grado
+				</td>
+				<td class="d-flex gap-1">
+					<a class="btn btn-warning btn-sm" asp-page="Editar" asp-route-id="@estudiante.Id">
+						<i class="bi bi-pencil"></i>
+					</a>
+					<a class="btn btn-danger btn-sm" asp-page="Borrar" asp-route-id="@estudiante.Id">
+						<i class="bi bi-trash"></i>
+					</a>
+					<a class="btn btn-info btn-sm" asp-page="Detalle" asp-route-id="@estudiante.Id">
+						<i class="bi bi-eye"></i>
+					</a>
+				</td>
+				
+
+			</tr>
+		}
+
+	</tbody>
+	</table>
+	

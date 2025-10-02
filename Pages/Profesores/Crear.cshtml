@@ -1,0 +1,83 @@
+﻿@page
+@model ProyectoWeb.Pages.Estudiantes.CrearProfesor
+@{
+	ViewData["Title"] = "Crear Profesor";
+}
+
+<h1>Crear Profesor</h1>
+
+<form method="POST">
+	<div class="mb-3">
+		<label asp-for="Profesores.Nombre" class="form-label"></label>
+		<input asp-for="Profesores.Nombre" class="form-control" placeholder="Ingresa el nombre del Profesor" />
+		<span asp-validation-for="Profesores.Nombre" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Profesores.Apellido" class="form-label"></label>
+		<input asp-for="Profesores.Apellido" class="form-control" placeholder="Ingresa el Apellido del Profesor" />
+		<span asp-validation-for="Profesores.Apellido" class="text-danger"></span>
+	</div>
+	<div class="mb-3">
+		<label asp-for="Profesores.Cedula" class="form-label"></label>
+		<input asp-for="Profesores.Cedula" class="form-control" placeholder="Ingrese la cedula del Profesor"/>
+		<span asp-validation-for="Profesores.Cedula" class="text-danger"></span>
+	</div>
+
+
+		<div class="mb-3">
+	<label asp-for="Profesores.Telefono" class="form-label"></label>
+		<input asp-for="Profesores.Telefono" class="form-control" placeholder="Ingresa el telefono del Profesor" />
+	<span asp-validation-for="Profesores.Telefono" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Profesores.Correo" class="form-label"></label>
+		<input asp-for="Profesores.Correo" class="form-control" placeholder="Ingresa el correo del Profesor" />
+		<span asp-validation-for="Profesores.Correo" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Profesores.Direccion" class="form-label"></label>
+		<input asp-for="Profesores.Direccion" class="form-control" placeholder="Ingresa la direccion del Profesor" />
+		<span asp-validation-for="Profesores.Direccion" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Profesores.FechaNacimiento" class="form-label"></label>
+		<input asp-for="Profesores.FechaNacimiento" class="form-control" type="date">
+		<span asp-validation-for="Profesores.FechaNacimiento" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Profesores.Genero" class="form-label"></label>
+		<select asp-for="Profesores.Genero" class="form-select">
+			<option value="">Seleccione un género</option>
+			<option value="Masculino">Masculino</option>
+			<option value="Femenino">Femenino</option>
+		</select>
+		<span asp-validation-for="Profesores.Genero" class="text-danger"></span>
+	</div>
+	<div class="mb-3">
+		<label asp-for="Profesores.FechaIngreso" class="form-label"></label>
+		<input asp-for="Profesores.FechaIngreso" class="form-control" type="date" />
+		<span asp-validation-for="Profesores.FechaIngreso" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Profesores.Especialidad" class="form-label"></label>
+		<input asp-for="Profesores.Especialidad" class="form-control" placeholder="Ingresa la Especialidad del Profesor" />
+		<span asp-validation-for="Profesores.Especialidad" class="text-danger"></span>
+		</div>
+
+	<div class="mb-3">
+		<label asp-for="Profesores.GradoAsignado" class="form-label"></label>
+		<input asp-for="Profesores.GradoAsignado" class="form-control" placeholder="Ingresa el o los Grados Asignados del Profesor" />
+		<span asp-validation-for="Profesores.GradoAsignado" class="text-danger"></span>
+	</div>
+
+	<button type="submit" class="btn btn-primary">Crear</button>
+	<a asp-page="Index" class="btn btn-secondary">Volver Atras</a>
+
+</form>
+

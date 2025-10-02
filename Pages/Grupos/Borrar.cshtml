@@ -1,0 +1,22 @@
+﻿@page
+@model ProyectoWeb.Pages.Grupos.BorrarGrupo
+@{
+	ViewData["Title"] = "Borrar Grupo";
+}
+
+<h1>Borrar Grupos</h1>
+
+<p> ¿Estas seguro que deseas borrar el Grupo?</p>
+
+<div class="card mb-3">
+	<div class="card-body">
+		<h5 class="card-title">
+			Nombre: @Model.Grupos.Nombre
+		</h5>
+	</div>
+</div>
+
+<form method="POST">
+	<button type="submit" class=" btn btn-danger">Borrar</button>
+	<a asp-page="Index" class="btn btn-secondary">Volver Atras</a>
+</form>

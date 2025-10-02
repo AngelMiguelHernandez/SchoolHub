@@ -1,0 +1,76 @@
+﻿@page
+@model ProyectoWeb.Pages.Horarios.EditModel
+@{
+    ViewData["Title"] = "Editar Horario";
+}
+
+<h2>Editar Horario</h2>
+
+<div class="card p-4 shadow-sm" style="max-width:600px;">
+    <form method="post">
+        <!-- Profesor -->
+        <div class="mb-3">
+            <label class="form-label" asp-for="Horario.Id_Profesor">Profesor</label>
+            <select asp-for="Horario.Id_Profesor" class="form-select" asp-items="Model.Profesores">
+                <option value="">-- Seleccione un profesor --</option>
+            </select>
+            <span asp-validation-for="Horario.Id_Profesor" class="text-danger"></span>
+        </div>
+
+        <!-- Asignatura -->
+        <div class="mb-3">
+            <label class="form-label" asp-for="Horario.Id_Asignatura">Asignatura</label>
+            <select asp-for="Horario.Id_Asignatura" class="form-select" asp-items="Model.Asignaturas">
+                <option value="">-- Seleccione una asignatura --</option>
+            </select>
+            <span asp-validation-for="Horario.Id_Asignatura" class="text-danger"></span>
+        </div>
+
+        <!-- Grupo -->
+        <div class="mb-3">
+            <label class="form-label" asp-for="Horario.Id_Grupo">Grupo</label>
+            <select asp-for="Horario.Id_Grupo" class="form-select" asp-items="Model.Grupos">
+                <option value="">-- Seleccione un grupo --</option>
+            </select>
+            <span asp-validation-for="Horario.Id_Grupo" class="text-danger"></span>
+        </div>
+
+        <!-- Día de la semana -->
+        <div class="mb-3">
+            <label class="form-label" asp-for="Horario.DiaSemana"></label>
+            <input asp-for="Horario.DiaSemana" class="form-control" />
+            <span asp-validation-for="Horario.DiaSemana" class="text-danger"></span>
+        </div>
+
+        <!-- Hora inicio -->
+        <div class="mb-3">
+            <label class="form-label" asp-for="Horario.HoraInicio"></label>
+            <input asp-for="Horario.HoraInicio" type="time" class="form-control" />
+            <span asp-validation-for="Horario.HoraInicio" class="text-danger"></span>
+        </div>
+
+        <!-- Hora fin -->
+        <div class="mb-3">
+            <label class="form-label" asp-for="Horario.HoraFin"></label>
+            <input asp-for="Horario.HoraFin" type="time" class="form-control" />
+            <span asp-validation-for="Horario.HoraFin" class="text-danger"></span>
+        </div>
+
+        <!-- Aula -->
+        <div class="mb-3">
+            <label class="form-label" asp-for="Horario.Aula"></label>
+            <input asp-for="Horario.Aula" class="form-control" />
+            <span asp-validation-for="Horario.Aula" class="text-danger"></span>
+        </div>
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <a asp-page="Index" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

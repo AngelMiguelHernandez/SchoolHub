@@ -1,0 +1,28 @@
+﻿@page
+@model ProyectoWeb.Pages.Estudiantes.DetalleModel
+@{
+	ViewData["Title"] = "Detalle del Estudiante";
+}
+
+<h1>Detalle del Estudiantes</h1>
+
+<div class="card mb-3">
+	<div class="card-body">
+		<h5 class="card-title">
+			Nombre: @Model.Estudiante.Nombre
+		</h5>
+		<p class="card-text">
+			<strong>Apellido:</strong>@Model.Estudiante.Apellido<br />
+			<strong>FechaNacimiento:</strong>@Model.Estudiante.FechaNacimiento.ToString("g")<br />
+			<strong>Telefono:</strong>@Model.Estudiante.Telefono<br />
+			<strong>Genero:</strong>@Model.Estudiante.Genero<br />
+			<strong>FechaInscripcion:</strong>@Model.Estudiante.FechaInscripcion.ToString("g")<br />
+			<strong>Grado:</strong>@Model.Estudiante.Grado<br />
+
+		</p>
+		<a asp-page="Index" class="btn btn-secondary">Volver Atras</a>
+
+
+	</div>
+</div>
+

@@ -1,0 +1,21 @@
+﻿@page "{id:int}"
+@model ProyectoWeb.Pages.GrupoEstudiante.DeleteModel
+@{
+    ViewData["Title"] = "Eliminar Asignación";
+}
+
+<h2>Eliminar Asignación Estudiante-Grupo</h2>
+
+<div class="alert alert-warning">
+    <h4>¿Estás seguro que deseas eliminar esta asignación?</h4>
+    <p>
+        <strong>Estudiante:</strong> @Model.EstudianteGrupo?.Estudiante?.Nombre @Model.EstudianteGrupo?.Estudiante?.Apellido <br />
+        <strong>Grupo:</strong> @Model.EstudianteGrupo?.Grupos?.Nombre
+    </p>
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="EstudianteGrupo.Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancelar</a>
+</form>

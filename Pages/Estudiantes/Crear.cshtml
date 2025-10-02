@@ -1,0 +1,55 @@
+﻿@page
+@model ProyectoWeb.Pages.Estudiantes.CrearModel
+@{
+	ViewData["Title"] = "Crear Estudiante";
+}
+
+<h1>Crear Estudiantes</h1>
+
+<form method="POST">
+	<div class="mb-3">
+		<label asp-for="Estudiante.Nombre" class="form-label"></label>
+		<input asp-for="Estudiante.Nombre" class="form-control" placeholder="Ingresa el nombre del Estudiante" />
+		<span asp-validation-for="Estudiante.Nombre" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Estudiante.Apellido" class="form-label"></label>
+		<input asp-for="Estudiante.Apellido" class="form-control" placeholder="Ingresa el Apellido del Estudiante" />
+		<span asp-validation-for="Estudiante.Apellido" class="text-danger"></span>
+	</div>
+	<div class="mb-3">
+		<label asp-for="Estudiante.FechaNacimiento" class="form-label"></label>
+		<input asp-for="Estudiante.FechaNacimiento" class="form-control" type="date" />
+		<span asp-validation-for="Estudiante.FechaNacimiento" class="text-danger"></span>
+	</div>
+	<div class="mb-3">
+	<label asp-for="Estudiante.Telefono" class="form-label"></label>
+		<input asp-for="Estudiante.Telefono" class="form-control" placeholder="Ingresa el telefono del Estudiante" />
+	<span asp-validation-for="Estudiante.Telefono" class="text-danger"></span>
+	</div>
+	<div class="mb-3">
+		<label asp-for="Estudiante.Genero" class="form-label"></label>
+		<select asp-for="Estudiante.Genero" class="form-select">
+			<option value="">Seleccione un género</option>
+			<option value="Masculino">Masculino</option>
+			<option value="Femenino">Femenino</option>
+		</select>
+		<span asp-validation-for="Estudiante.Genero" class="text-danger"></span>
+	</div>
+	<div class="mb-3">
+		<label asp-for="Estudiante.FechaInscripcion" class="form-label"></label>
+		<input asp-for="Estudiante.FechaInscripcion" class="form-control" type="date" />
+		<span asp-validation-for="Estudiante.FechaInscripcion" class="text-danger"></span>
+	</div>
+
+	<div class="mb-3">
+		<label asp-for="Estudiante.Grado" class="form-label"></label>
+		<input asp-for="Estudiante.Grado" class="form-control" placeholder="Ingresa el grado del Estudiante" />
+		<span asp-validation-for="Estudiante.Grado" class="text-danger"></span>
+		</div>
+	<button type="submit" class="btn btn-primary">Crear</button>
+	<a asp-page="Index" class="btn btn-secondary">Volver Atras</a>
+
+</form>
+

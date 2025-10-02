@@ -1,0 +1,37 @@
+﻿@page
+@model ProyectoWeb.Pages.Profesores.BorrarProfesores
+@{
+	ViewData["Title"] = "Borrar Profesor";
+}
+
+<h1>Borrar Profesores</h1>
+
+<p> ¿Estas seguro que deseas borrar el Profesor?</p>
+
+<div class="card mb-3">
+	<div class="card-body">
+		<h5 class="card-title">
+			Nombre: @Model.Profesores.Nombre
+		</h5>
+		<p class="card-text">
+			<strong>Apellido:</strong>@Model.Profesores.Apellido<br />
+			<strong>FechaNacimiento:</strong>@Model.Profesores.FechaNacimiento.ToString("g")<br />
+			<strong>Telefono:</strong>@Model.Profesores.Telefono<br />
+			<strong>Genero:</strong>@Model.Profesores.Correo<br />
+			<strong>Genero:</strong>@Model.Profesores.Direccion<br />
+			<strong>Genero:</strong>@Model.Profesores.Genero<br />
+			<strong>Genero:</strong>@Model.Profesores.Correo<br />
+			<strong>FechaInscripcion:</strong>@Model.Profesores.FechaIngreso.ToString("g")<br />
+			<strong>Grado:</strong>@Model.Profesores.Especialidad<br />
+			<strong>Genero:</strong>@Model.Profesores.GradoAsignado<br />
+
+
+		</p>
+
+	</div>
+</div>
+
+<form method="POST">
+	<button type="submit" class=" btn btn-danger">Borrar</button>
+	<a asp-page="Index" class="btn btn-secondary">Volver Atras</a>
+</form>

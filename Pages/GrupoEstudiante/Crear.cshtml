@@ -1,0 +1,39 @@
+﻿@page
+@model ProyectoWeb.Pages.GrupoEstudiante.CreateModel
+@{
+    ViewData["Title"] = "Asignar Estudiante a Grupo";
+}
+
+<h2 class="mb-4">Asignar Estudiante a Grupo</h2>
+
+<div class="card p-4 shadow-sm" style="max-width:500px;">
+    <form method="post">
+        <!-- Estudiante -->
+        <div class="mb-3">
+            <label class="form-label" asp-for="EstudianteGrupo.EstudianteId">Estudiante</label>
+            <select asp-for="EstudianteGrupo.EstudianteId" class="form-select" asp-items="Model.ListaEstudiantes">
+                <option value="">-- Seleccione un estudiante --</option>
+            </select>
+            <span asp-validation-for="EstudianteGrupo.EstudianteId" class="text-danger"></span>
+        </div>
+
+        <!-- Grupo -->
+        <div class="mb-3">
+            <label class="form-label" asp-for="EstudianteGrupo.GrupoId">Grupo</label>
+            <select asp-for="EstudianteGrupo.GrupoId" class="form-select" asp-items="Model.ListaGrupos">
+                <option value="">-- Seleccione un grupo --</option>
+            </select>
+            <span asp-validation-for="EstudianteGrupo.GrupoId" class="text-danger"></span>
+        </div>
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <a asp-page="Index" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

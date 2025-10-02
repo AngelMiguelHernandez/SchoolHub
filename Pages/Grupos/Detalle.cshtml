@@ -1,0 +1,19 @@
+﻿@page
+@model ProyectoWeb.Pages.Grupos.DetalleGrupo
+@{
+	ViewData["Title"] = "Detalle del Grupo";
+}
+
+<h1>Detalle del Grupos</h1>
+
+<div class="card mb-3">
+	<div class="card-body">
+		<h5 class="card-title">
+			Nombre: @Model.Grupos.Nombre
+		</h5>
+		<a asp-page="Index" class="btn btn-secondary">Volver Atras</a>
+
+
+	</div>
+</div>
+

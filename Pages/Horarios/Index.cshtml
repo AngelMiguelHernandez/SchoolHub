@@ -1,0 +1,42 @@
+﻿@page
+@model ProyectoWeb.Pages.Horarios.IndexModel
+@{
+    ViewData["Title"] = "Horarios";
+}
+
+<h2>Horarios</h2>
+
+<a asp-page="Crear" class="btn btn-primary mb-3">Crear Nuevo Horario</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Profesor</th>
+            <th>Asignatura</th>
+            <th>Grupo</th>
+            <th>Día</th>
+            <th>Hora Inicio</th>
+            <th>Hora Fin</th>
+            <th>Aula</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Horarios)
+        {
+            <tr>
+                <td>@item.Profesor?.Nombre</td>
+                <td>@item.Asignatura?.Nombre</td>
+                <td>@item.Grupo?.Nombre</td>
+                <td>@item.DiaSemana</td>
+                <td>@item.HoraInicio.ToString(@"hh\:mm")</td>
+                <td>@item.HoraFin.ToString(@"hh\:mm")</td>
+                <td>@item.Aula</td>
+                <td>
+                    <a asp-page="Editar" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
+                    <a asp-page="Borrar" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

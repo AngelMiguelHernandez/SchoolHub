@@ -1,0 +1,51 @@
+﻿@page
+@model ProyectoWeb.Pages.Calificaciones.IndexModel
+
+@{
+    ViewData["Title"] = "Listado de Calificaciones";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-primary mb-4">@ViewData["Title"]</h2>
+
+    <div class="d-flex justify-content-between mb-3">
+        <p class="mb-0">Aquí puedes ver, crear, editar y eliminar calificaciones de los estudiantes.</p>
+        <a asp-page="Crear" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Nueva Calificación
+        </a>
+    </div>
+
+    <table class="table table-bordered table-striped shadow-sm">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>Estudiante</th>
+                <th>Asignatura</th>
+                <th>Nota</th>
+                <th>Periodo</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody class="text-center align-middle">
+            @foreach (var item in Model.Calificaciones)
+            {
+                <tr>
+                    <td>@item.Estudiante?.Nombre @item.Estudiante?.Apellido</td>
+                    <td>@item.Asignatura?.Nombre</td>
+                    <td>@item.Nota</td>
+                    <td>@item.Periodo</td>
+                    <td>
+                        <a asp-page="Editar" asp-route-id="@item.ID" class="btn btn-warning btn-sm me-1">
+                            <i class="bi bi-pencil-square"></i> Editar
+                        </a>
+                        <a asp-page="Detalle" asp-route-id="@item.ID" class="btn btn-info btn-sm me-1">
+                            <i class="bi bi-eye"></i> Detalles
+                        </a>
+                        <a asp-page="Borrar" asp-route-id="@item.ID" class="btn btn-danger btn-sm">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,35 @@
+﻿@page "{id:int}"
+@model ProyectoWeb.Pages.Calificaciones.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalles de Calificación";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center text-info mb-4">@ViewData["Title"]</h2>
+
+    <div class="card shadow p-4">
+        <dl class="row">
+            <dt class="col-sm-3 fw-bold">Estudiante</dt>
+            <dd class="col-sm-9">@Model.Calificacion.Estudiante?.Nombre @Model.Calificacion.Estudiante?.Apellido</dd>
+
+            <dt class="col-sm-3 fw-bold">Asignatura</dt>
+            <dd class="col-sm-9">@Model.Calificacion.Asignatura?.Nombre</dd>
+
+            <dt class="col-sm-3 fw-bold">Nota</dt>
+            <dd class="col-sm-9">@Model.Calificacion.Nota</dd>
+
+            <dt class="col-sm-3 fw-bold">Periodo</dt>
+            <dd class="col-sm-9">@Model.Calificacion.Periodo</dd>
+        </dl>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a asp-page="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left-circle"></i> Volver
+            </a>
+            <a asp-page="Editar" asp-route-id="@Model.Calificacion.ID" class="btn btn-warning">
+                <i class="bi bi-pencil-square"></i> Editar
+            </a>
+        </div>
+    </div>
+</div>

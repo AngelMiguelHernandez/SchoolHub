@@ -1,0 +1,29 @@
+﻿@page "{id:int}"
+@model ProyectoWeb.Pages.Asignaturas.DetalleModel
+@{
+    ViewData["Title"] = "Detalle de Asignatura";
+}
+
+<h1>Detalle de Asignatura</h1>
+
+<div>
+    <h4>Asignatura</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Nombre</dt>
+        <dd class="col-sm-10">@Model.Asignatura.Nombre</dd>
+
+        <dt class="col-sm-2">Descripción</dt>
+        <dd class="col-sm-10">@Model.Asignatura.Descripcion</dd>
+
+        <dt class="col-sm-2">Grado</dt>
+        <dd class="col-sm-10">@Model.Asignatura.Grado</dd>
+
+        <dt class="col-sm-2">Profesor</dt>
+        <dd class="col-sm-10">@Model.Asignatura.Profesor?.Nombre</dd>
+    </dl>
+
+    <a asp-page="Index" class="btn btn-primary">Volver al listado</a>
+    <a asp-page="Editar" asp-route-id="@Model.Asignatura.Id" class="btn btn-warning">Editar</a>
+    <a asp-page="Borrar" asp-route-id="@Model.Asignatura.Id" class="btn btn-danger">Borrar</a>
+</div>

@@ -1,0 +1,40 @@
+﻿@page
+@model ProyectoWeb.Pages.Asignaturas.CrearModel
+
+@{
+    ViewData["Title"] = "Crear Asignatura";
+}
+
+<h2 class="mt-4 mb-4">@ViewData["Title"]</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Asignatura.Nombre" class="form-label"></label>
+        <input asp-for="Asignatura.Nombre" class="form-control" placeholder="Ingrese el nombre de la asignatura" />
+        <span asp-validation-for="Asignatura.Nombre" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Asignatura.Descripcion" class="form-label"></label>
+        <input asp-for="Asignatura.Descripcion" class="form-control" placeholder="Ingresa la Descripcion" />
+        <span asp-validation-for="Asignatura.Nombre" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Asignatura.Grado" class="form-label"></label>
+        <input asp-for="Asignatura.Grado" class="form-control" placeholder="Ingrese el Grado " />
+        <span asp-validation-for="Asignatura.Grado" class="text-danger"></span>
+    </div>
+
+
+    <div class="mb-3">
+        <label asp-for="Asignatura.ProfesorId" class="form-label">Profesor</label>
+        <select asp-for="Asignatura.ProfesorId" class="form-select" asp-items="Model.ProfesoresLista">
+            <option value="">-- Seleccione un profesor --</option>
+        </select>
+        <span asp-validation-for="Asignatura.ProfesorId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-page="Index" class="btn btn-secondary ms-2">Cancelar</a>
+</form>

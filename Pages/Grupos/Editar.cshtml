@@ -1,0 +1,23 @@
+﻿@page
+@model ProyectoWeb.Pages.Grupos.EditarGrupos
+@{
+	ViewData["Title"] = "Editar Grupos";
+}
+
+<h1>Editar Grupos</h1>
+
+<form method="POST">
+
+	@*Enviar id como campo oculto*@
+	<input type ="hidden" asp-for="Grupos.Id"/>
+	<div class="mb-3">
+		<label asp-for="Grupos.Nombre" class="form-label"></label>
+		<input asp-for="Grupos.Nombre" class="form-control" placeholder="Ingresa el nombre del Grupo" />
+		<span asp-validation-for="Grupos.Nombre" class="text-danger"></span>
+	</div>
+
+	<button type="submit" class="btn btn-primary">Guardar Cambios</button>
+	<a asp-page="Index" class="btn btn-secondary">Volver Atras</a>
+
+</form>
+

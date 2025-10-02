@@ -1,0 +1,55 @@
+﻿@page
+@model ProyectoWeb.Pages.Grupos.GruposModel
+@{
+	ViewData["Title"] = "Grupos";
+
+}
+
+<h1>Grupos</h1>
+<a class="btn btn-primary mb-3" asp-page="Crear">Crear Nuevo Grupos</a>
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<th>
+				ID
+			</th>
+			<th>
+				Nombre
+			</th>
+			<th>
+				Acciones
+			</th>
+
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var grupo in Model.Grupos)
+		{
+			<tr>
+				<td>
+					@grupo.Id
+				</td>
+				<td>
+					@grupo.Nombre
+				</td>
+
+				<td class="d-flex gap-1">
+					<a class="btn btn-warning btn-sm" asp-page="Editar" asp-route-id="@grupo.Id">
+						<i class="bi bi-pencil"></i>
+					</a>
+					<a class="btn btn-danger btn-sm" asp-page="Borrar" asp-route-id="@grupo.Id">
+						<i class="bi bi-trash"></i>
+					</a>
+					<a class="btn btn-info btn-sm" asp-page="Detalle" asp-route-id="@grupo.Id">
+						<i class="bi bi-eye"></i>
+					</a>
+				</td>
+
+
+			</tr>
+		}
+	
+
+	</tbody>
+</table>
+

@@ -1,0 +1,20 @@
+﻿@page
+@model ProyectoWeb.Pages.Grupos.CrearGrupo
+@{
+	ViewData["Title"] = "Crear Grupo";
+}
+
+<h1>Crear Grupo</h1>
+
+<form method="POST">
+	<div class="mb-3">
+		<label asp-for="Grupos.Nombre" class="form-label"></label>
+		<input asp-for="Grupos.Nombre" class="form-control" placeholder="Ingresa el nombre del Grupo" />
+		<span asp-validation-for="Grupos.Nombre" class="text-danger"></span>
+	</div>
+
+	<button type="submit" class="btn btn-primary">Crear</button>
+	<a asp-page="Index" class="btn btn-secondary">Volver Atras</a>
+
+</form>
+

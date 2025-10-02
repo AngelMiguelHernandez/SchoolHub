@@ -1,0 +1,40 @@
+﻿@page
+@model ProyectoWeb.Pages.Horarios.DeleteModel
+@{
+    ViewData["Title"] = "Eliminar Horario";
+}
+
+<h2>Eliminar Horario</h2>
+
+<div class="card p-4 shadow-sm" style="max-width:600px;">
+    <h4>¿Está seguro que desea eliminar este horario?</h4>
+
+    <dl class="row">
+        <dt class="col-sm-3">Profesor</dt>
+        <dd class="col-sm-9">@Model.Horario.Profesor?.Nombre</dd>
+
+        <dt class="col-sm-3">Asignatura</dt>
+        <dd class="col-sm-9">@Model.Horario.Asignatura?.Nombre</dd>
+
+        <dt class="col-sm-3">Grupo</dt>
+        <dd class="col-sm-9">@Model.Horario.Grupo?.Nombre</dd>
+
+        <dt class="col-sm-3">Día</dt>
+        <dd class="col-sm-9">@Model.Horario.DiaSemana</dd>
+
+        <dt class="col-sm-3">Hora Inicio</dt>
+        <dd class="col-sm-9">@Model.Horario.HoraInicio.ToString(@"hh\:mm")</dd>
+
+        <dt class="col-sm-3">Hora Fin</dt>
+        <dd class="col-sm-9">@Model.Horario.HoraFin.ToString(@"hh\:mm")</dd>
+
+        <dt class="col-sm-3">Aula</dt>
+        <dd class="col-sm-9">@Model.Horario.Aula</dd>
+    </dl>
+
+    <form method="post">
+        <input type="hidden" asp-for="Horario.Id" />
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a asp-page="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
